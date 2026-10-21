@@ -6,6 +6,7 @@ const title = useRef();
 const description = useRef();
 const rating = useRef();
 const posterURL = useRef();
+const trailer = useRef();
 const ratingChanged = (newRating) => {
     console.log(newRating)
 }
@@ -15,14 +16,18 @@ function addmo(event) {
     ...movies,{title:title.current.value,
         description:description.current.value,
         rating:rating.current.value,
-        posterURL:posterURL.current.value
+        posterURL:posterURL.current.value,
+        trailer:trailer.current.value
+        
     }
     ])
     setFilteredMovies( [
     ...movies,{title:title.current.value,
         description:description.current.value,
         rating:rating.current.value,
-        posterURL:posterURL.current.value
+        posterURL:posterURL.current.value,
+        trailer:trailer.current.value
+
     }
     ])
 }
@@ -33,6 +38,8 @@ return (
     <input ref={description} type="text" placeholder="description"  />
     <input ref={rating} type="number" placeholder="rating"  />
     <input ref={posterURL} type="img" placeholder="image" />
+    <input ref={trailer} type="vid" placeholder="trailer" />
+
     <button type="submit">Add</button>
     </form>
     </div>

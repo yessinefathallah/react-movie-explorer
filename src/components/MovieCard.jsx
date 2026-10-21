@@ -1,9 +1,10 @@
 import { useState } from 'react';
+import { Link, Route } from 'react-router-dom';
+import MovieList from './MovieList';
 
 export default function MovieCard({ movie }) {
 return (
-    <div>
-    <h3>{movie.title}</h3>
+    <Link to={`/movies/${movie.title}`}>
     <p>
         {movie.description}
     </p>
@@ -11,6 +12,9 @@ return (
     <p>
         {movie.rating}
     </p>
-    </div>
+    <p>
+        src={movie.trailer}
+    </p>
+    </Link>
 );
 }
