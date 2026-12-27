@@ -1,16 +1,53 @@
-# React + Vite
+# Movie Explorer
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+[Deutsch](#deutsch) · [English](#english)
 
-Currently, two official plugins are available:
+## Deutsch
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+Movie Explorer ist ein kleiner Filmkatalog mit drei Beispielfilmen. Du kannst nach einem Titel suchen, eine Mindestbewertung festlegen und einen Film auswählen, um den Trailer auf einer eigenen Seite anzusehen.
 
-## React Compiler
+Über **Add a movie** kannst du weitere Filme hinzufügen. Titel und Bewertung (0 bis 10) sind Pflichtfelder. Beschreibung, Poster und YouTube-Trailer sind optional. Die Liste wird im Arbeitsspeicher gehalten. Wenn du die Seite neu lädst, siehst du wieder die drei Beispielfilme.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+### Technik
 
-## Expanding the Oxlint configuration
+JavaScript, React, React Router, CSS und Vite. React Router verbindet die Filmliste unter `/` mit der Trailerseite unter `/movies/:title`.
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+### Lokal starten
+
+Du brauchst Node.js 22.12 oder neuer und npm. Führe im Projektordner diese Befehle aus.
+
+```sh
+npm ci
+npm run dev
+```
+
+Öffne die lokale Adresse, die Vite im Terminal anzeigt. Für externe Poster und Trailer brauchst du eine Internetverbindung. Ein API-Schlüssel ist nicht erforderlich.
+
+### Was ich gelernt habe
+
+Ich habe gelernt, mit React Router zwischen der Filmliste und der Trailerseite zu wechseln und Filme nach Titel und Mindestbewertung zu filtern.
+
+## English
+
+Movie Explorer is a small catalogue with three sample movies. Search by title, set a minimum rating and select a movie to watch its trailer on a separate page.
+
+Use **Add a movie** to add another entry. A title and a rating from 0 to 10 are required. The description, poster and YouTube trailer are optional. The list stays in memory, so reloading the page restores the three sample movies.
+
+### Technology
+
+JavaScript, React, React Router, CSS and Vite. React Router connects the catalogue at `/` to the trailer page at `/movies/:title`.
+
+### Run locally
+
+Install Node.js 22.12 or later and npm. From the project directory, run these commands.
+
+```sh
+npm ci
+npm run dev
+```
+
+Open the local URL printed by Vite. Remote posters and trailers need an internet connection. No API key is required.
+
+### What I learned
+
+I learned how to use React Router to navigate between the movie list and the trailer page, and how to filter movies by title and minimum rating.

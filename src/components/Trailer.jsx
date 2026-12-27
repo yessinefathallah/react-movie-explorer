@@ -1,22 +1,18 @@
-import React from 'react'
-import { useNavigate, useParams } from 'react-router-dom'
+import { Link, useParams } from 'react-router-dom'
 
-const Trailer = ({movies}) => {
-const {title}=useParams()
-const movie=movies.find(el=>el.title==title)
-const navigate=useNavigate()
-console.log(movie)
-return (
-    <div>
-    <h1>{title}</h1>
-    <iframe
-    src={movie.trailer}
-    width="300px"
-    height="250px"
-    />
-    <button type="button" onClick={()=>navigate("/")}>Click</button>
-    </div>
-)
+export default function Trailer({ movies }) {
+  const { title } = useParams()
+  const movie = movies.find(item => item.title === title)
+
+  return (
+    <section>
+      <h2>{movie ? movie.title : 'Movie not found'}</h2>
+      {movie?.trailer ? (
+        <iframe title={movie.title + ' trailer'} src={movie.trailer} allowFullScreen />
+      ) : (
+        <p>{movie ? 'No trailer available.' : 'This movie is not in the current list.'}</p>
+      )}
+      <Link to="/">Back to movies</Link>
+    </section>
+  )
 }
-
-export default Trailer

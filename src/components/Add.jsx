@@ -1,59 +1,35 @@
-import { useRef, useState } from 'react';
-import MovieCard from './MovieCard';
-import React from 'react'
-export default function Add({ movies,setMovies , setFilteredMovies }) {
-const title = useRef();
-const description = useRef();
-const rating = useRef();
-const posterURL = useRef();
-const trailer = useRef();
-const ratingChanged = (newRating) => {
-    console.log(newRating)
-}
-function addmo(event) {
-    event.preventDefault();
-    setMovies(  [
-    ...movies,{title:title.current.value,
-        description:description.current.value,
-        rating:rating.current.value,
-        posterURL:posterURL.current.value,
-        trailer:trailer.current.value
-        
+export default function Add({ movies, onAdd }) {
+  function submit(event) {
+    event.preventDefault()
+    const form = event.currentTarget
+    const movie = Object.fromEntries(new FormData(form))
+    movie.title = movie.title.trim()
+    const duplicate = movies.some(item => item.title.toLowerCase() === movie.title.toLowerCase())
+    const field = form.elements.namedItem('title')
+    if (!movie.title || duplicate || ['.', '..'].includes(movie.title)) {
+      field.setCustomValidity(duplicate ? 'This title is already in the list.' : 'Enter a movie title.')
+      field.reportValidity()
+      return
     }
-    ])
-    setFilteredMovies( [
-    ...movies,{title:title.current.value,
-        description:description.current.value,
-        rating:rating.current.value,
-        posterURL:posterURL.current.value,
-        trailer:trailer.current.value
+    movie.rating = Number(movie.rating)
+    onAdd(movie)
+    form.reset()
+  }
 
-    }
-    ])
+  return (
+    <details>
+      <summary>Add a movie</summary>
+      <form onSubmit={submit}>
+        <label>Title<input name="title" required onInput={e => e.target.setCustomValidity('')} /></label>
+        <label>Rating out of 10<input name="rating" type="number" min="0" max="10" step="0.1" required /></label>
+        <label>Description<input name="description" /></label>
+        <label>Poster URL<input name="posterURL" type="url" pattern="https://.+" placeholder="https://…" /></label>
+        <label>YouTube embed URL
+          <input name="trailer" type="url" pattern="https://www\.youtube\.com/embed/.+"
+            placeholder="https://www.youtube.com/embed/…" />
+        </label>
+        <button type="submit">Add movie</button>
+      </form>
+    </details>
+  )
 }
-return (
-    <div>
-    <form onSubmit={addmo}>
-    <input ref={title} placeholder="Title" required />
-    <input ref={description} type="text" placeholder="description"  />
-    <input ref={rating} type="number" placeholder="rating"  />
-    <input ref={posterURL} type="img" placeholder="image" />
-    <input ref={trailer} type="vid" placeholder="trailer" />
-
-    <button type="submit">Add</button>
-    </form>
-    </div>
-)}; 
-// function rate() {
-
-//     const ratingChanged = (newRating) => {
-//     console.log(newRating)
-// }
-// render(<ReactStars
-// count={5} 
-// onChange={ratingChanged} 
-// size={24} 
-// color2={'#ffd700'} />,
-// document.getElementById('where-to-render')
-// );
-// }

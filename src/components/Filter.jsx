@@ -1,26 +1,17 @@
-
-import { useRef, useState } from 'react';
-export default function Filter({setFilteredMovies,movies}) {
-    const [title,setTitle]=useState('')
-    const [rating,setRating]=useState('')
-    const search=()=>{
-        setFilteredMovies(movies.filter(movie=>movie.title.toLowerCase().trim().includes(title.toLowerCase().trim()) && movie.rating>=rating))
-    }
-return (
-    <div>
-    <input
-        type="text"
-        placeholder="Filter by title..."
-        value={title}
-        onChange={(e) => setTitle(e.target.value)}
-    />
-    <input
-        type="number"
-        placeholder="Filter by rate..."
-        value={rating}
-        onChange={(x) => setRating(x.target.value)}
-    />
-    <button type="button" onClick={search}>aa</button>
-    </div>
-);
+export default function Filter({ filters, onChange }) {
+  return (
+    <form role="search" onSubmit={event => event.preventDefault()}>
+      <label>Search by title
+        <input type="search" value={filters.title}
+          onChange={event => onChange({ ...filters, title: event.target.value })} />
+      </label>
+      <label>Minimum rating
+        <input type="number" min="0" max="10" step="0.1" value={filters.rating}
+          onChange={event => onChange({ ...filters, rating: event.target.value })} />
+      </label>
+      <button type="button" onClick={() => onChange({ title: '', rating: '' })}>
+        Clear filters
+      </button>
+    </form>
+  )
 }
